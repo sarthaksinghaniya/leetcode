@@ -1,25 +1,25 @@
 class MyStack {
-    private Queue<Integer> main;
-    private Queue<Integer> helper;
+    private Queue<Integer> main ;
+    private Queue<Integer> helper ;
+ 
 
     public MyStack() {
         main = new LinkedList<>();
         helper = new LinkedList<>();
-        
     }
     
     public void push(int x) {
-        //move ele of main to helper 
+        //move all ele of main to helper 
         while(main.size()>0){
             helper.add(main.remove());
         }
-        //add ele in main 
+        //add ele x into main queue
         main.add(x);
-        //move all ele from helper to main
+        //move all ele of helper to main 
         while(helper.size()>0){
             main.add(helper.remove());
         }
-
+        
     }
     
     public int pop() {
@@ -29,13 +29,12 @@ class MyStack {
     
     public int top() {
         return main.peek();
-
         
     }
     
     public boolean empty() {
-        if(main.size()== 0){
-            return true ;
+        if(main.size()==0){
+            return true;
         }else{
             return false;
         }
